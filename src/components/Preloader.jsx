@@ -2,16 +2,16 @@ import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
 
 // ─── Timing budget (ms) ───────────────────────────────────────────────────────
-// Total visible: 4000ms
-// Phase 1 – grid:     800ms
-// Phase 2 – typing: 2350ms  (lines + inter-line gaps)
-// Phase 3 – exit:    850ms  (framer-motion exit transition)
+// Total visible: 3000ms
+// Phase 1 – grid:     500ms
+// Phase 2 – typing: 1800ms  (lines + inter-line gaps)
+// Phase 3 – exit:    700ms  (framer-motion exit transition)
 // ─────────────────────────────────────────────────────────────────────────────
-const TOTAL_MS        = 4000;
-const GRID_MS         = 800;
-const EXIT_MS         = 850;
-const TYPING_BUDGET   = TOTAL_MS - GRID_MS - EXIT_MS; // 2350ms
-const POST_LAST_PAUSE = 200;                           // ms after last line before exit starts
+const TOTAL_MS        = 3000;
+const GRID_MS         = 500;
+const EXIT_MS         = 700;
+const TYPING_BUDGET   = TOTAL_MS - GRID_MS - EXIT_MS; // 1800ms
+const POST_LAST_PAUSE = 150;                           // ms after last line before exit starts
 
 const TERMINAL_LINES = [
   { text: '> Initializing kernel modules...',      color: 'rgba(255,255,255,0.5)' },
@@ -25,7 +25,7 @@ const TERMINAL_LINES = [
 ];
 
 // ms per character — calculated so all lines finish within TYPING_BUDGET
-const INTER_LINE_GAP = 80; // ms pause between finishing one line and starting next
+const INTER_LINE_GAP = 60; // ms pause between finishing one line and starting next
 const TOTAL_CHARS    = TERMINAL_LINES.reduce((s, l) => s + l.text.length, 0);
 const AVAILABLE_TYPING = TYPING_BUDGET - POST_LAST_PAUSE - INTER_LINE_GAP * TERMINAL_LINES.length;
 const CHAR_SPEED     = Math.floor(AVAILABLE_TYPING / TOTAL_CHARS); // ~22ms
@@ -184,7 +184,7 @@ export default function Preloader({ onComplete }) {
           key="preloader"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.05, filter: 'blur(10px)' }}
-          transition={{ duration: EXIT_MS / 1000, ease: [0.4, 0, 0.2, 1] }}
+          transition={{ duration: EXIT_MS / 1000, ease: [0.43, 0, 0.23, 1] }}
           className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden select-none"
           style={{ background: '#050816' }}
         >
@@ -365,7 +365,7 @@ export default function Preloader({ onComplete }) {
           >
             <div className="flex items-center gap-3 text-[10px] font-mono text-white/18 tracking-widest">
               <span className="w-8 h-px" style={{ background: 'linear-gradient(90deg, transparent, #00f5ff35)' }} />
-              KELVIN NJOROGE · FULL-STACK & AI ENGINEER · NAIROBI
+              KELVIN NJOROGE · FULL-STACK DEVELOPER & AI LEAD · NAIROBI
               <span className="w-8 h-px" style={{ background: 'linear-gradient(90deg, #00f5ff35, transparent)' }} />
             </div>
           </motion.div>

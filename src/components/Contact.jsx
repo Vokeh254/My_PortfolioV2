@@ -149,7 +149,7 @@ export default function Contact() {
                 <span className="text-sm font-semibold" style={{ color: '#39ff14' }}>Open to Opportunities</span>
               </div>
               <p className="text-xs text-white/45 leading-relaxed">
-                Currently open to full-time, contract, or freelance roles in Full-Stack or AI/ML engineering.
+                Currently open to full-time, contract, or freelance roles in Full-Stack or AI/ML development.
               </p>
             </motion.div>
 

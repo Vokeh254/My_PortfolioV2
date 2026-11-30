@@ -5,7 +5,7 @@ import { GithubIcon, LinkedinIcon, YoutubeIcon } from './SocialIcons';
 import kelvinPhoto from '../assets/kelvin.jpg';
 
 const TYPED_WORDS = [
-  'Full-Stack Engineer',
+  'Full-Stack Developer',
   'AI Project Lead',
   'Mathematics Graduate',
   'Team Leader',
@@ -132,7 +132,7 @@ export default function Hero() {
             className="text-base sm:text-lg text-white/50 max-w-xl mb-9 leading-relaxed"
           >
             Bridging <span style={{ color: '#00f5ff' }}>algorithmic logic</span> with{' '}
-            <span style={{ color: '#00f5ff' }}>full-stack engineering</span> to ship
+            <span style={{ color: '#00f5ff' }}>full-stack development</span> to ship
             intelligent, high-performance products — from disease simulation models to
             conversational AI healthcare systems.
           </motion.p>

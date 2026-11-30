@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
 
 const NAV_LINKS = [
   { label: 'About',          href: '#about' },
@@ -55,9 +56,9 @@ export default function Navbar() {
         transition={{ duration: 0.6, delay: 0.2 }}
         className="fixed top-0 left-0 right-0 z-50 px-6 py-4"
         style={{
-          background: scrolled ? 'rgba(5,8,22,0.85)' : 'transparent',
+          background: scrolled ? 'rgba(var(--bg-rgb), 0.85)' : 'transparent',
           backdropFilter: scrolled ? 'blur(20px)' : 'none',
-          borderBottom: scrolled ? '1px solid rgba(255,255,255,0.06)' : 'none',
+          borderBottom: scrolled ? '1px solid rgba(var(--fg-rgb), 0.06)' : 'none',
           transition: 'all 0.4s ease',
         }}
       >
@@ -71,16 +72,16 @@ export default function Navbar() {
           >
             <div className="w-9 h-9 rounded-lg flex items-center justify-center text-sm font-black"
               style={{
-                background: 'rgba(0,245,255,0.1)',
-                border: '1px solid rgba(0,245,255,0.4)',
-                color: '#00f5ff',
-                textShadow: '0 0 10px #00f5ff',
+                background: 'rgba(var(--c1-rgb), 0.1)',
+                border: '1px solid rgba(var(--c1-rgb), 0.4)',
+                color: 'var(--c1)',
+                textShadow: '0 0 10px var(--c1)',
               }}
             >
               KN
             </div>
-            <span className="font-bold text-white hidden sm:block">
-              Kelvin<span style={{ color: '#00f5ff' }}>.</span>dev
+            <span className="font-bold hidden sm:block" style={{ color: 'var(--tx-strong)' }}>
+              Kelvin<span style={{ color: 'var(--c1)' }}>.</span>dev
             </span>
           </motion.a>
 
@@ -95,14 +96,14 @@ export default function Navbar() {
                     onClick={e => handleNavClick(e, href)}
                     className="relative px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-200"
                     style={{
-                      color: isActive ? '#00f5ff' : 'rgba(255,255,255,0.6)',
+                      color: isActive ? 'var(--c1)' : 'var(--tx-muted)',
                     }}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="nav-indicator"
                         className="absolute inset-0 rounded-lg"
-                        style={{ background: 'rgba(0,245,255,0.08)', border: '1px solid rgba(0,245,255,0.2)' }}
+                        style={{ background: 'rgba(var(--c1-rgb), 0.08)', border: '1px solid rgba(var(--c1-rgb), 0.2)' }}
                         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                       />
                     )}
@@ -115,6 +116,7 @@ export default function Navbar() {
 
           {/* CTA */}
           <div className="hidden md:flex items-center gap-3">
+            <ThemeToggle />
             <motion.a
               href="#contact"
               onClick={e => handleNavClick(e, '#contact')}
@@ -122,24 +124,27 @@ export default function Navbar() {
               whileTap={{ scale: 0.95 }}
               className="px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-300"
               style={{
-                background: 'linear-gradient(135deg, #00f5ff22, #bf00ff22)',
-                border: '1px solid rgba(0,245,255,0.4)',
-                color: '#00f5ff',
+                background: 'linear-gradient(135deg, rgba(var(--c1-rgb),0.13), rgba(var(--c2-rgb),0.13))',
+                border: '1px solid rgba(var(--c1-rgb), 0.4)',
+                color: 'var(--c1)',
               }}
             >
               Hire Me
             </motion.a>
           </div>
 
-          {/* Mobile hamburger */}
-          <button
-            className="md:hidden p-2 rounded-lg"
-            style={{ color: '#00f5ff' }}
-            onClick={() => setMenuOpen(v => !v)}
-            aria-label="Toggle menu"
-          >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          {/* Mobile hamburger + theme toggle */}
+          <div className="md:hidden flex items-center gap-2">
+            <ThemeToggle compact />
+            <button
+              className="p-2 rounded-lg"
+              style={{ color: 'var(--c1)' }}
+              onClick={() => setMenuOpen(v => !v)}
+              aria-label="Toggle menu"
+            >
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
       </motion.nav>
 

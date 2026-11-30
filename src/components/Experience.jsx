@@ -4,17 +4,17 @@ import { Briefcase, MapPin, Calendar, ChevronRight } from 'lucide-react';
 
 const TIMELINE = [
   {
-    role: 'Software Engineer & Team Lead',
+    role: 'Software Developer & Team Lead',
     company: 'JHub Africa',
     location: 'Nairobi, Kenya',
     period: 'June 2025 — September 2025',
     color: '#00f5ff',
     type: 'Full-time',
     description:
-      'Served as the technical Team Lead for "Epigent," directing an agile engineering team through the architecture and implementation of specialized disease modeling and agent-based simulation software.',
+      'Served as the technical Team Lead for "Epigent," directing an agile development team through the architecture and implementation of specialized disease modeling and agent-based simulation software.',
     highlights: [
-      'Directed agile engineering team through architecture & implementation of Epigent',
-      'Engineered highly responsive web features using JavaScript, modern frameworks & CSS',
+      'Directed agile development team through architecture & implementation of Epigent',
+      'Built highly responsive web features using JavaScript, modern frameworks & CSS',
       'Spearheaded debugging sprints and comprehensive code reviews',
       'Drastically accelerated feature implementation and minimised deployment errors',
     ],
@@ -232,7 +232,7 @@ export default function Experience() {
             <span style={{ color: '#00f5ff' }}>Timeline</span>
           </h2>
           <p className="text-white/50 max-w-xl mx-auto">
-            Building real-world products that sit at the intersection of AI research and software engineering.
+            Building real-world products that sit at the intersection of AI research and software development.
           </p>
         </motion.div>
 

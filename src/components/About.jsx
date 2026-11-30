@@ -15,7 +15,7 @@ const PILLARS = [
   },
   {
     icon: Code2,
-    title: 'Full-Stack Engineering',
+    title: 'Full-Stack Development',
     color: '#bf00ff',
     description:
       'End-to-end product builder with the MERN stack, Python backends, and containerised deployments. From database schema to pixel-perfect UIs, I own the entire vertical.',
@@ -34,7 +34,7 @@ const PILLARS = [
     title: 'Technical Leadership',
     color: '#ff6b35',
     description:
-      'Leading engineering teams at JHub Africa, coordinating cross-functional sprints, mentoring junior developers, and delivering high-impact projects on schedule.',
+      'Leading development teams at JHub Africa, coordinating cross-functional sprints, mentoring junior developers, and delivering high-impact projects on schedule.',
     tags: ['Team Lead', 'Agile', 'Mentorship', 'Project Planning'],
   },
 ];
@@ -115,7 +115,7 @@ export default function About() {
             <span style={{ color: '#00f5ff' }}>Pillars</span>
           </h2>
           <p className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed">
-            My work lives at the intersection of mathematics, software engineering, and artificial intelligence ,
+            My work lives at the intersection of mathematics, software development, and artificial intelligence —
             bringing a rare hybrid skill set to every product I build.
           </p>
         </motion.div>
@@ -142,7 +142,7 @@ export default function About() {
                 At <span style={{ color: '#00f5ff' }}>JHub Africa</span>, I lead teams building data-driven applications,
                 including an <span style={{ color: '#00f5ff' }}>epidemiological simulation model</span> and a{' '}
                 <span style={{ color: '#00f5ff' }}>conversational AI healthcare booking agent</span> — real-world
-                solutions that merge domain science with modern engineering.
+                solutions that merge domain science with modern development.
               </p>
               <p>
                 I believe great software is equal parts art and science , methodical design powered by creative thinking.

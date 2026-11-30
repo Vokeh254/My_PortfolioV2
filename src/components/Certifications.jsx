@@ -6,7 +6,7 @@ const EDUCATION = [
   {
     degree: 'BSc. Mathematics & Computer Science',
     institution: 'Jomo Kenyatta University of Agriculture and Technology (JKUAT)',
-    period: '2020 — 2024',
+    period: '2022 — 2026',
     color: '#00f5ff',
     icon: GraduationCap,
     type: 'Degree',
@@ -23,7 +23,7 @@ const CERTIFICATIONS = [
   {
     name: 'MERN Stack Web Development',
     issuer: 'Power Learn Project (PLP)',
-    year: '2023',
+    year: '2025',
     color: '#39ff14',
     icon: BookOpen,
     category: 'Full-Stack',
@@ -33,7 +33,7 @@ const CERTIFICATIONS = [
   {
     name: 'Cybersecurity Essentials',
     issuer: 'Cisco Networking Academy',
-    year: '2023',
+    year: '2025',
     color: '#ff6b35',
     icon: Shield,
     category: 'Security',
@@ -43,7 +43,7 @@ const CERTIFICATIONS = [
   {
     name: 'Docker & Kubernetes Fundamentals',
     issuer: 'KodeKloud',
-    year: '2024',
+    year: '2025',
     color: '#bf00ff',
     icon: Container,
     category: 'DevOps',
@@ -53,7 +53,7 @@ const CERTIFICATIONS = [
   {
     name: 'Introduction to AI & Machine Learning',
     issuer: 'Google via Coursera',
-    year: '2024',
+    year: '2025',
     color: '#00f5ff',
     icon: Award,
     category: 'AI / ML',
@@ -157,7 +157,7 @@ export default function Certifications() {
             <span style={{ color: '#00f5ff' }}>Certifications</span>
           </h2>
           <p className="text-white/50 max-w-xl mx-auto">
-            Formal education meets industry-recognised credentials — a well-rounded foundation for complex engineering challenges.
+            Formal education meets industry-recognised credentials, a well-rounded foundation for complex development challenges.
           </p>
         </motion.div>
 

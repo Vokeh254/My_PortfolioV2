@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
+import { ThemeProvider } from './context/ThemeContext';
 import Preloader       from './components/Preloader';
 import Navbar          from './components/Navbar';
 import BackgroundBlobs from './components/BackgroundBlobs';
@@ -22,7 +23,7 @@ export default function App() {
   }, []);
 
   return (
-    <>
+    <ThemeProvider>
       {/* Preloader */}
       <AnimatePresence>
         {loading && (
@@ -40,7 +41,7 @@ export default function App() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
           className="relative min-h-screen"
-          style={{ background: '#050816' }}
+          style={{ background: 'var(--bg)' }}
         >
           <BackgroundBlobs />
           <Navbar />
@@ -58,6 +59,6 @@ export default function App() {
           <Footer />
         </motion.div>
       )}
-    </>
+    </ThemeProvider>
   );
 }

@@ -47,7 +47,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-xs text-white/30 text-center md:text-left">
-              Full-Stack Engineer · AI Project Lead · Nairobi, Kenya
+              Full-Stack Developer · AI Project Lead · Nairobi, Kenya
             </p>
           </div>
 

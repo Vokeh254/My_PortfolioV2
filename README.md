@@ -1,6 +1,6 @@
 # Kelvin Njoroge — Personal Portfolio
 
-> Full-Stack Software Developer · AI Project Lead · Mathematics Graduate · Nairobi, Kenya
+> Full-Stack Developer · AI Project Lead · Mathematics Graduate · Nairobi, Kenya
 
 🌐 **Live site:** [kelvin-njoroge.netlify.app](https://kelvin-njoroge.netlify.app)
 

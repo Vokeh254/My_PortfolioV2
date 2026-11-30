@@ -1,12 +1,134 @@
 @import "tailwindcss";
 
 @layer base {
-  :root {
-    --neon-cyan: #00f5ff;
-    --neon-purple: #bf00ff;
-    --neon-green: #39ff14;
-    --dark-bg: #050816;
-    --dark-surface: #0d1117;
+  /* ═══════════════════════════════════════════════════════════════════════════
+     THEME ENGINE
+     All structural colors are CSS variables. Each theme overrides them under
+     [data-theme="..."] on <html>. Components reference vars, never raw hexes.
+     ═══════════════════════════════════════════════════════════════════════════ */
+
+  :root,
+  [data-theme="cyber"] {
+    /* accents */
+    --c1: #00f5ff;        /* primary accent (cyan) */
+    --c1-rgb: 0, 245, 255;
+    --c2: #bf00ff;        /* secondary accent (purple) */
+    --c2-rgb: 191, 0, 255;
+    --c2b: #7c3aed;      /* mid violet (buttons) */
+    --c2b-rgb: 124, 58, 237;
+    --c3: #39ff14;        /* status green */
+    --c3-rgb: 57, 255, 20;
+    --c1-soft: #00c8d4;   /* readable cyan variant */
+    --c2-soft: #a78bfa;   /* readable lavender variant */
+    /* extra card palette */
+    --x1: #ff6b35;
+    --x2: #ff0080;
+    --x3: #ffd700;
+    /* structure */
+    --bg: #050816;
+    --bg-rgb: 5, 8, 22;
+    --surface: #0d1117;
+    --fg: #e2e8f0;
+    --fg-rgb: 255, 255, 255;          /* white-rgba source (glass tints, muted text) */
+    --tx-strong: #ffffff;
+    --tx-muted: rgba(255, 255, 255, 0.62);
+    --grid-color: rgba(var(--c1-rgb), 1);
+  }
+
+  /* ── NEON MODE ── louder, hotter, glowier ─────────────────────────────── */
+  [data-theme="neon"] {
+    --c1: #00f0ff;
+    --c1-rgb: 0, 240, 255;
+    --c2: #ff00d4;
+    --c2-rgb: 255, 0, 212;
+    --c2b: #e817c8;
+    --c2b-rgb: 232, 23, 200;
+    --c3: #39ff14;
+    --c3-rgb: 57, 255, 20;
+    --c1-soft: #00d4e0;
+    --c2-soft: #ff7ae0;
+    --x1: #ff2d95;
+    --x2: #00ffd0;
+    --x3: #faff00;
+    --bg: #0d0221;
+    --bg-rgb: 13, 2, 33;
+    --surface: #190538;
+    --fg: #f3e8ff;
+    --fg-rgb: 240, 220, 255;
+    --tx-strong: #ffffff;
+    --tx-muted: rgba(240, 220, 255, 0.65);
+  }
+
+  /* ── DAYLIGHT ── clean light mode ─────────────────────────────────────── */
+  [data-theme="daylight"] {
+    --c1: #0891b2;
+    --c1-rgb: 8, 145, 178;
+    --c2: #9333ea;
+    --c2-rgb: 147, 51, 234;
+    --c2b: #8b5cf6;
+    --c2b-rgb: 139, 92, 246;
+    --c3: #16a34a;
+    --c3-rgb: 22, 163, 74;
+    --c1-soft: #0e7490;
+    --c2-soft: #6d28d9;
+    --x1: #ea580c;
+    --x2: #db2777;
+    --x3: #b45309;
+    --bg: #eef2f7;
+    --bg-rgb: 238, 242, 247;
+    --surface: #e2e8f0;
+    --fg: #0f172a;
+    --fg-rgb: 15, 23, 42;             /* glass tints & muted text become dark ink */
+    --tx-strong: #0f172a;
+    --tx-muted: rgba(15, 23, 42, 0.66);
+  }
+
+  /* ── MATRIX ── green terminal ─────────────────────────────────────────── */
+  [data-theme="matrix"] {
+    --c1: #00ff41;
+    --c1-rgb: 0, 255, 65;
+    --c2: #00d492;
+    --c2-rgb: 0, 212, 146;
+    --c2b: #00b374;
+    --c2b-rgb: 0, 179, 116;
+    --c3: #7cff7c;
+    --c3-rgb: 124, 255, 124;
+    --c1-soft: #00c853;
+    --c2-soft: #4ade80;
+    --x1: #ffb000;
+    --x2: #00ffaa;
+    --x3: #ffd700;
+    --bg: #010c07;
+    --bg-rgb: 1, 12, 7;
+    --surface: #04170e;
+    --fg: #d1ffd1;
+    --fg-rgb: 190, 255, 200;
+    --tx-strong: #eaffea;
+    --tx-muted: rgba(190, 255, 200, 0.62);
+  }
+
+  /* ── SUNSET ── warm dusk ──────────────────────────────────────────────── */
+  [data-theme="sunset"] {
+    --c1: #ff8c42;
+    --c1-rgb: 255, 140, 66;
+    --c2: #ff2d78;
+    --c2-rgb: 255, 45, 120;
+    --c2b: #e8467c;
+    --c2b-rgb: 232, 70, 124;
+    --c3: #ffd166;
+    --c3-rgb: 255, 209, 102;
+    --c1-soft: #e07b39;
+    --c2-soft: #ff7ab5;
+    --x1: #ff6b35;
+    --x2: #ff0080;
+    --x3: #ffd700;
+    --bg: #1c0b12;
+    --bg-rgb: 28, 11, 18;
+    --surface: #2a1220;
+    --fg: #ffe9de;
+    --fg-rgb: 255, 225, 215;
+    --tx-strong: #fff3ea;
+    --tx-muted: rgba(255, 225, 215, 0.62);
   }
 
   html {
@@ -15,14 +137,14 @@
   }
 
   body {
-    background-color: var(--dark-bg);
-    color: #e2e8f0;
+    background-color: var(--bg);
+    color: var(--fg);
     font-family: 'Inter', 'Segoe UI', sans-serif;
     overflow-x: hidden;
     cursor: none;
+    transition: background-color 0.45s ease, color 0.45s ease;
   }
 
-  /* Restore pointer on interactive elements so it doesn't feel broken */
   a, button, [role="button"], input, textarea, select, label {
     cursor: none;
   }
@@ -35,70 +157,100 @@
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #0d1117;
+    background: var(--surface);
   }
   ::-webkit-scrollbar-thumb {
-    background: #00f5ff44;
+    background: rgba(var(--c1-rgb), 0.27);
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #00f5ff88;
+    background: rgba(var(--c1-rgb), 0.53);
+  }
+
+  /* ── Theme-aware text overrides ─────────────────────────────────────────
+     Components use Tailwind's text-white / text-white/<opacity>. In light
+     themes these must flip to ink. !important is required to beat inline
+     utility specificity.                                                     */
+  [data-theme] [class~="text-white"] {
+    color: var(--tx-strong) !important;
+  }
+  [data-theme] [class*="text-white/"] {
+    color: var(--tx-muted) !important;
+  }
+  [data-theme] [class~="text-white"] [class~="text-white"],
+  [data-theme] [class*="text-white/"] [class*="text-white/"] {
+    /* keep nested inheritance from double-muting */
+  }
+
+  /* Smooth theme swap: transitions enabled only while swapping */
+  html.theme-swap *,
+  html.theme-swap *::before,
+  html.theme-swap *::after {
+    transition:
+      background-color 0.45s ease,
+      background 0.45s ease,
+      color 0.45s ease,
+      border-color 0.45s ease,
+      box-shadow 0.45s ease,
+      text-shadow 0.45s ease,
+      fill 0.45s ease,
+      stroke 0.45s ease !important;
   }
 }
 
 @layer utilities {
-  .neon-cyan { color: var(--neon-cyan); }
-  .neon-purple { color: var(--neon-purple); }
-  .neon-green { color: var(--neon-green); }
+  .neon-cyan { color: var(--c1); }
+  .neon-purple { color: var(--c2); }
+  .neon-green { color: var(--c3); }
 
   .glow-cyan {
-    box-shadow: 0 0 20px #00f5ff40, 0 0 40px #00f5ff20;
+    box-shadow: 0 0 20px rgba(var(--c1-rgb), 0.25), 0 0 40px rgba(var(--c1-rgb), 0.13);
   }
   .glow-purple {
-    box-shadow: 0 0 20px #bf00ff40, 0 0 40px #bf00ff20;
+    box-shadow: 0 0 20px rgba(var(--c2-rgb), 0.25), 0 0 40px rgba(var(--c2-rgb), 0.13);
   }
   .glow-green {
-    box-shadow: 0 0 20px #39ff1440, 0 0 40px #39ff1420;
+    box-shadow: 0 0 20px rgba(var(--c3-rgb), 0.25), 0 0 40px rgba(var(--c3-rgb), 0.13);
   }
 
   .text-glow-cyan {
-    text-shadow: 0 0 10px #00f5ff, 0 0 20px #00f5ff80;
+    text-shadow: 0 0 10px var(--c1), 0 0 20px rgba(var(--c1-rgb), 0.5);
   }
   .text-glow-purple {
-    text-shadow: 0 0 10px #bf00ff, 0 0 20px #bf00ff80;
+    text-shadow: 0 0 10px var(--c2), 0 0 20px rgba(var(--c2-rgb), 0.5);
   }
 
   .glass {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(var(--fg-rgb), 0.03);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--fg-rgb), 0.08);
   }
 
   .glass-hover {
     transition: all 0.3s ease;
   }
   .glass-hover:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(0, 245, 255, 0.3);
-    box-shadow: 0 0 30px #00f5ff20;
+    background: rgba(var(--fg-rgb), 0.06);
+    border-color: rgba(var(--c1-rgb), 0.3);
+    box-shadow: 0 0 30px rgba(var(--c1-rgb), 0.13);
   }
 
   .neon-border-cyan {
-    border: 1px solid rgba(0, 245, 255, 0.4);
-    box-shadow: 0 0 15px #00f5ff30, inset 0 0 15px #00f5ff08;
+    border: 1px solid rgba(var(--c1-rgb), 0.4);
+    box-shadow: 0 0 15px rgba(var(--c1-rgb), 0.19), inset 0 0 15px rgba(var(--c1-rgb), 0.03);
   }
 
   .neon-border-purple {
-    border: 1px solid rgba(191, 0, 255, 0.4);
-    box-shadow: 0 0 15px #bf00ff30, inset 0 0 15px #bf00ff08;
+    border: 1px solid rgba(var(--c2-rgb), 0.4);
+    box-shadow: 0 0 15px rgba(var(--c2-rgb), 0.19), inset 0 0 15px rgba(var(--c2-rgb), 0.03);
   }
 }
 
 /* Neon pulse animation */
 @keyframes neon-pulse {
-  0%, 100% { box-shadow: 0 0 10px #00f5ff60, 0 0 20px #00f5ff40, 0 0 40px #00f5ff20; }
-  50%       { box-shadow: 0 0 20px #00f5ffaa, 0 0 40px #00f5ff70, 0 0 80px #00f5ff40; }
+  0%, 100% { box-shadow: 0 0 10px rgba(var(--c1-rgb), 0.38), 0 0 20px rgba(var(--c1-rgb), 0.25), 0 0 40px rgba(var(--c1-rgb), 0.13); }
+  50%      { box-shadow: 0 0 20px rgba(var(--c1-rgb), 0.67), 0 0 40px rgba(var(--c1-rgb), 0.44), 0 0 80px rgba(var(--c1-rgb), 0.25); }
 }
 
 @keyframes float {

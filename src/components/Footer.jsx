@@ -35,15 +35,15 @@ export default function Footer() {
               <div
                 className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-black"
                 style={{
-                  background: 'rgba(0,245,255,0.1)',
-                  border: '1px solid rgba(0,245,255,0.3)',
-                  color: '#00f5ff',
+                  background: 'rgba(var(--c1-rgb),0.1)',
+                  border: '1px solid rgba(var(--c1-rgb),0.3)',
+                  color: 'var(--c1)',
                 }}
               >
                 KN
               </div>
               <span className="font-bold text-white">
-                Kelvin<span style={{ color: '#00f5ff' }}>.</span>dev
+                Kelvin<span style={{ color: 'var(--c1)' }}>.</span>dev
               </span>
             </div>
             <p className="text-xs text-white/30 text-center md:text-left">
@@ -75,9 +75,9 @@ export default function Footer() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.2, color: '#00f5ff' }}
+                whileHover={{ scale: 1.2, color: 'var(--c1)' }}
                 className="w-9 h-9 rounded-lg glass flex items-center justify-center transition-colors duration-200"
-                style={{ color: 'rgba(255,255,255,0.35)' }}
+                style={{ color: 'rgba(var(--fg-rgb),0.35)' }}
                 aria-label={label}
               >
                 <Icon size={15} />
@@ -90,7 +90,7 @@ export default function Footer() {
         <div className="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/25">
           <span>© {new Date().getFullYear()} Kelvin Njoroge. All rights reserved.</span>
           <span className="flex items-center gap-1">
-            Built with <Heart size={11} fill="#bf00ff" style={{ color: '#bf00ff' }} /> using React, Tailwind &amp; Framer Motion
+            Built with <Heart size={11} fill="var(--c2)" style={{ color: 'var(--c2)' }} /> using React, Tailwind &amp; Framer Motion
           </span>
         </div>
       </div>

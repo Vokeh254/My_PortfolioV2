@@ -74,12 +74,14 @@ function Marquee({ onOpen }) {
             style={{
               width:  240,
               height: 160,
-              border: '1px solid rgba(255,255,255,0.07)',
+              border: '1px solid rgba(var(--fg-rgb),0.07)',
             }}
           >
             <img
               src={work.src}
               alt={work.title}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               draggable={false}
             />
@@ -87,14 +89,14 @@ function Marquee({ onOpen }) {
             {/* Hover overlay */}
             <div
               className="absolute inset-0 flex flex-col justify-end p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-250"
-              style={{ background: 'linear-gradient(to top, rgba(5,8,22,0.88) 0%, transparent 55%)' }}
+              style={{ background: 'linear-gradient(to top, rgba(var(--bg-rgb),0.88) 0%, transparent 55%)' }}
             >
               <span
                 className="text-[10px] font-mono px-2 py-0.5 rounded-full self-start mb-1"
                 style={{
-                  background: 'rgba(0,245,255,0.15)',
-                  border: '1px solid rgba(0,245,255,0.3)',
-                  color: '#00f5ff',
+                  background: 'rgba(var(--c1-rgb),0.15)',
+                  border: '1px solid rgba(var(--c1-rgb),0.3)',
+                  color: 'var(--c1)',
                 }}
               >
                 {work.category}
@@ -107,9 +109,9 @@ function Marquee({ onOpen }) {
               className="absolute top-2 right-2 w-7 h-7 rounded-lg flex items-center justify-center
                          opacity-0 group-hover:opacity-100 transition-opacity duration-200"
               style={{
-                background: 'rgba(5,8,22,0.75)',
-                border: '1px solid rgba(0,245,255,0.25)',
-                color: '#00f5ff',
+                background: 'rgba(var(--bg-rgb),0.75)',
+                border: '1px solid rgba(var(--c1-rgb),0.25)',
+                color: 'var(--c1)',
               }}
             >
               <Maximize2 size={12} />
@@ -143,7 +145,7 @@ function Lightbox({ index, onClose, onPrev, onNext }) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
       className="fixed inset-0 z-[9998] flex items-center justify-center p-4"
-      style={{ background: 'rgba(5,8,22,0.96)', backdropFilter: 'blur(18px)' }}
+      style={{ background: 'rgba(var(--bg-rgb),0.96)', backdropFilter: 'blur(18px)' }}
       onClick={onClose}
     >
       <motion.div
@@ -158,14 +160,14 @@ function Lightbox({ index, onClose, onPrev, onNext }) {
           src={WORKS[index].src}
           alt={WORKS[index].title}
           className="w-full max-h-[80vh] object-contain rounded-xl"
-          style={{ border: '1px solid rgba(0,245,255,0.15)' }}
+          style={{ border: '1px solid rgba(var(--c1-rgb),0.15)' }}
         />
 
         {/* Close */}
         <button
           onClick={onClose}
           className="absolute -top-4 -right-4 w-10 h-10 rounded-full flex items-center justify-center"
-          style={{ background: 'rgba(5,8,22,0.9)', border: '1px solid rgba(0,245,255,0.3)', color: '#00f5ff' }}
+          style={{ background: 'rgba(var(--bg-rgb),0.9)', border: '1px solid rgba(var(--c1-rgb),0.3)', color: 'var(--c1)' }}
           aria-label="Close"
         >
           <X size={16} />
@@ -175,7 +177,7 @@ function Lightbox({ index, onClose, onPrev, onNext }) {
         <button
           onClick={onPrev}
           className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center"
-          style={{ background: 'rgba(5,8,22,0.8)', border: '1px solid rgba(0,245,255,0.2)', color: 'rgba(255,255,255,0.7)' }}
+          style={{ background: 'rgba(var(--bg-rgb),0.8)', border: '1px solid rgba(var(--c1-rgb),0.2)', color: 'rgba(var(--fg-rgb),0.7)' }}
           aria-label="Previous"
         >
           <ChevronLeft size={20} />
@@ -185,7 +187,7 @@ function Lightbox({ index, onClose, onPrev, onNext }) {
         <button
           onClick={onNext}
           className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center"
-          style={{ background: 'rgba(5,8,22,0.8)', border: '1px solid rgba(0,245,255,0.2)', color: 'rgba(255,255,255,0.7)' }}
+          style={{ background: 'rgba(var(--bg-rgb),0.8)', border: '1px solid rgba(var(--c1-rgb),0.2)', color: 'rgba(var(--fg-rgb),0.7)' }}
           aria-label="Next"
         >
           <ChevronRight size={20} />
@@ -195,7 +197,7 @@ function Lightbox({ index, onClose, onPrev, onNext }) {
         <div className="text-center mt-4 flex items-center justify-center gap-3">
           <span
             className="text-xs font-mono px-3 py-1 rounded-full"
-            style={{ background: 'rgba(0,245,255,0.1)', border: '1px solid rgba(0,245,255,0.25)', color: '#00f5ff' }}
+            style={{ background: 'rgba(var(--c1-rgb),0.1)', border: '1px solid rgba(var(--c1-rgb),0.25)', color: 'var(--c1)' }}
           >
             {WORKS[index].category}
           </span>
@@ -230,12 +232,12 @@ export default function DesignWork() {
             transition={{ duration: 0.7 }}
             className="text-center mb-12"
           >
-            <p className="text-sm font-mono mb-3" style={{ color: '#bf00ff' }}>
+            <p className="text-sm font-mono mb-3" style={{ color: 'var(--c2)' }}>
               {'// 05. DESIGN'}
             </p>
             <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
               Graphic{' '}
-              <span style={{ color: '#00f5ff' }}>Design Work</span>
+              <span style={{ color: 'var(--c1)' }}>Design Work</span>
             </h2>
             <p className="text-white/50 max-w-xl mx-auto">
               Beyond code — visual design spanning social media, branding, and content creation.
@@ -260,11 +262,11 @@ export default function DesignWork() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="flex items-center justify-center gap-4 mt-8 px-6"
         >
-          <div className="h-px flex-1 max-w-[80px]" style={{ background: 'rgba(255,255,255,0.07)' }} />
+          <div className="h-px flex-1 max-w-[80px]" style={{ background: 'rgba(var(--fg-rgb),0.07)' }} />
           <span className="text-xs font-mono text-white/30 tracking-widest">
             {WORKS.length} PIECES · HOVER TO PAUSE · CLICK TO EXPAND
           </span>
-          <div className="h-px flex-1 max-w-[80px]" style={{ background: 'rgba(255,255,255,0.07)' }} />
+          <div className="h-px flex-1 max-w-[80px]" style={{ background: 'rgba(var(--fg-rgb),0.07)' }} />
         </motion.div>
       </section>
 

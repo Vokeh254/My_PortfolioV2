@@ -5,12 +5,12 @@ import { GithubIcon } from './SocialIcons';
 
 // ─── Distinct palette for the first 6 featured cards ─────────────────────────
 const FEATURED_PALETTE = [
-  { accent: '#00f5ff', glow: '#00f5ff' },   // 1 – cyan
-  { accent: '#bf00ff', glow: '#bf00ff' },   // 2 – violet
-  { accent: '#39ff14', glow: '#39ff14' },   // 3 – neon green
-  { accent: '#ff6b35', glow: '#ff6b35' },   // 4 – orange
-  { accent: '#ff0080', glow: '#ff0080' },   // 5 – hot pink
-  { accent: '#ffd700', glow: '#ffd700' },   // 6 – gold
+  { accent: 'var(--c1)',  rgb: 'var(--c1-rgb)' },   // 1 – cyan
+  { accent: 'var(--c2)',  rgb: 'var(--c2-rgb)' },   // 2 – violet
+  { accent: 'var(--c3)',  rgb: 'var(--c3-rgb)' },   // 3 – neon green
+  { accent: 'var(--x1)',  rgb: 'var(--x1-rgb)' },   // 4 – orange
+  { accent: 'var(--x2)',  rgb: 'var(--x2-rgb)' },   // 5 – hot pink
+  { accent: 'var(--x3)',  rgb: 'var(--x3-rgb)' },   // 6 – gold
 ];
 
 const PROJECTS = [
@@ -116,7 +116,8 @@ function ProjectCard({ project, index, paletteColor }) {
   const [hovered, setHovered] = useState(false);
 
   // Featured cards use their assigned palette color; extra cards use a subtle default
-  const color = paletteColor?.accent ?? '#00f5ff';
+  const color    = paletteColor?.accent ?? 'var(--c1)';
+  const colorRGB = paletteColor?.rgb   ?? 'var(--c1-rgb)';
 
   return (
     <motion.div
@@ -128,8 +129,8 @@ function ProjectCard({ project, index, paletteColor }) {
       onMouseLeave={() => setHovered(false)}
       className="glass rounded-2xl overflow-hidden flex flex-col group cursor-default"
       style={{
-        border: `1px solid ${hovered ? color + '45' : 'rgba(255,255,255,0.06)'}`,
-        boxShadow: hovered ? `0 8px 40px ${color}20` : 'none',
+        border: `1px solid ${hovered ? `rgba(${colorRGB}, 0.27)` : 'rgba(var(--fg-rgb),0.06)'}`,
+        boxShadow: hovered ? `0 8px 40px rgba(${colorRGB}, 0.13)` : 'none',
         transition: 'all 0.3s ease',
       }}
     >
@@ -138,8 +139,8 @@ function ProjectCard({ project, index, paletteColor }) {
         className="h-1 w-full"
         style={{
           background: paletteColor
-            ? `linear-gradient(90deg, ${color}, ${color}30)`
-            : `linear-gradient(90deg, rgba(255,255,255,0.12), transparent)`,
+            ? `linear-gradient(90deg, ${color}, rgba(${colorRGB}, 0.19))`
+            : `linear-gradient(90deg, rgba(var(--fg-rgb),0.12), transparent)`,
         }}
       />
 
@@ -153,8 +154,8 @@ function ProjectCard({ project, index, paletteColor }) {
             <span
               className="text-xs font-mono px-2.5 py-1 rounded-full"
               style={{
-                background: `${color}15`,
-                border: `1px solid ${color}30`,
+                background: `rgba(${colorRGB}, 0.08)`,
+                border: `1px solid rgba(${colorRGB}, 0.19)`,
                 color,
               }}
             >
@@ -166,7 +167,7 @@ function ProjectCard({ project, index, paletteColor }) {
               href={project.github}
               whileHover={{ scale: 1.15, color: '#fff' }}
               className="p-1.5 rounded-lg transition-colors"
-              style={{ color: 'rgba(255,255,255,0.3)' }}
+              style={{ color: 'rgba(var(--fg-rgb),0.3)' }}
               aria-label="GitHub"
             >
               <GithubIcon size={16} />
@@ -176,7 +177,7 @@ function ProjectCard({ project, index, paletteColor }) {
                 href={project.live}
                 whileHover={{ scale: 1.15, color }}
                 className="p-1.5 rounded-lg transition-colors"
-                style={{ color: 'rgba(255,255,255,0.3)' }}
+                style={{ color: 'rgba(var(--fg-rgb),0.3)' }}
                 aria-label="Live demo"
               >
                 <ExternalLink size={16} />
@@ -212,7 +213,7 @@ function ProjectCard({ project, index, paletteColor }) {
             <span
               key={tech}
               className="text-xs px-2 py-0.5 rounded font-mono"
-              style={{ background: 'rgba(255,255,255,0.04)', color: 'rgba(255,255,255,0.45)' }}
+              style={{ background: 'rgba(var(--fg-rgb),0.04)', color: 'rgba(var(--fg-rgb),0.45)' }}
             >
               {tech}
             </span>
@@ -249,12 +250,12 @@ export default function Projects() {
           transition={{ duration: 0.7 }}
           className="text-center mb-12"
         >
-          <p className="text-sm font-mono mb-3" style={{ color: '#39ff14' }}>
+          <p className="text-sm font-mono mb-3" style={{ color: 'var(--c3)' }}>
             {'// 03. PROJECTS'}
           </p>
           <h2 className="text-3xl sm:text-5xl font-black text-white mb-5">
             Featured{' '}
-            <span style={{ color: '#00f5ff' }}>Work</span>
+            <span style={{ color: 'var(--c1)' }}>Work</span>
           </h2>
           <p className="text-white/50 max-w-xl mx-auto">
             A selection of things I've built — from AI agents to full-stack platforms.
@@ -277,9 +278,9 @@ export default function Projects() {
               whileTap={{ scale: 0.95 }}
               className="px-4 py-2 rounded-lg text-sm font-mono transition-all duration-300"
               style={{
-                background: activeFilter === f ? 'rgba(0,245,255,0.12)' : 'rgba(255,255,255,0.03)',
-                border: activeFilter === f ? '1px solid rgba(0,245,255,0.5)' : '1px solid rgba(255,255,255,0.08)',
-                color: activeFilter === f ? '#00f5ff' : 'rgba(255,255,255,0.5)',
+                background: activeFilter === f ? 'rgba(var(--c1-rgb),0.12)' : 'rgba(var(--fg-rgb),0.03)',
+                border: activeFilter === f ? '1px solid rgba(var(--c1-rgb),0.5)' : '1px solid rgba(var(--fg-rgb),0.08)',
+                color: activeFilter === f ? 'var(--c1)' : 'rgba(var(--fg-rgb),0.5)',
               }}
             >
               {f}
@@ -325,10 +326,10 @@ export default function Projects() {
               whileTap={{ scale: 0.96 }}
               className="flex items-center gap-2.5 px-7 py-3 rounded-xl font-mono text-sm transition-all duration-300"
               style={{
-                background: 'rgba(0,245,255,0.07)',
-                border: '1px solid rgba(0,245,255,0.3)',
-                color: '#00f5ff',
-                boxShadow: '0 0 24px rgba(0,245,255,0.08)',
+                background: 'rgba(var(--c1-rgb),0.07)',
+                border: '1px solid rgba(var(--c1-rgb),0.3)',
+                color: 'var(--c1)',
+                boxShadow: '0 0 24px rgba(var(--c1-rgb),0.08)',
               }}
             >
               {showAll ? (

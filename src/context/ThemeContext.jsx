@@ -1,5 +1,7 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
+/* eslint-disable react-refresh/only-export-components */
+
 // ── Theme definitions ─────────────────────────────────────────────────────────
 export const THEMES = [
   {
@@ -34,6 +36,14 @@ export const THEMES = [
   },
 ];
 
+const THEME_BG_HEX = {
+  cyber:    '#050816',
+  neon:     '#0d0221',
+  daylight: '#eef2f7',
+  matrix:   '#010c07',
+  sunset:   '#1c0b12',
+};
+
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
@@ -45,6 +55,8 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', themeId);
     localStorage.setItem('kv-theme', themeId);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', THEME_BG_HEX[themeId] ?? '#050816');
   }, [themeId]);
 
   const cycleTheme = useCallback(() => {
@@ -65,7 +77,7 @@ export function ThemeProvider({ children }) {
   );
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
+// Hook for consuming the theme
 export function useTheme() {
   const ctx = useContext(ThemeContext);
   if (!ctx) throw new Error('useTheme must be used inside <ThemeProvider>');

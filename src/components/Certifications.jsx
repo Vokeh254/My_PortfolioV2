@@ -7,7 +7,7 @@ const EDUCATION = [
     degree: 'BSc. Mathematics & Computer Science',
     institution: 'Jomo Kenyatta University of Agriculture and Technology (JKUAT)',
     period: '2022 — 2026',
-    color: '#00f5ff',
+    color: 'var(--c1)',  rgb: 'var(--c1-rgb)',
     icon: GraduationCap,
     type: 'Degree',
     highlights: [
@@ -24,7 +24,7 @@ const CERTIFICATIONS = [
     name: 'MERN Stack Web Development',
     issuer: 'Power Learn Project (PLP)',
     year: '2025',
-    color: '#39ff14',
+    color: 'var(--c3)',  rgb: 'var(--c3-rgb)',
     icon: BookOpen,
     category: 'Full-Stack',
     description: 'Intensive programme covering MongoDB, Express, React, and Node.js with live project delivery.',
@@ -34,7 +34,7 @@ const CERTIFICATIONS = [
     name: 'Cybersecurity Essentials',
     issuer: 'Cisco Networking Academy',
     year: '2025',
-    color: '#ff6b35',
+    color: 'var(--x1)',  rgb: 'var(--x1-rgb)',
     icon: Shield,
     category: 'Security',
     description: 'Core security concepts including network defence, cryptography, and vulnerability assessment.',
@@ -44,7 +44,7 @@ const CERTIFICATIONS = [
     name: 'Docker & Kubernetes Fundamentals',
     issuer: 'KodeKloud',
     year: '2025',
-    color: '#bf00ff',
+    color: 'var(--c2)',  rgb: 'var(--c2-rgb)',
     icon: Container,
     category: 'DevOps',
     description: 'Container orchestration from Dockerfile authoring through multi-service Compose and K8s basics.',
@@ -54,7 +54,7 @@ const CERTIFICATIONS = [
     name: 'Introduction to AI & Machine Learning',
     issuer: 'Google via Coursera',
     year: '2025',
-    color: '#00f5ff',
+    color: 'var(--c1)',  rgb: 'var(--c1-rgb)',
     icon: Award,
     category: 'AI / ML',
     description: 'Foundational ML concepts, supervised/unsupervised learning, and neural network basics.',
@@ -73,18 +73,18 @@ function CertCard({ cert, index }) {
       initial={{ opacity: 0, y: 40 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.1, ease: 'easeOut' }}
-      whileHover={{ y: -5, boxShadow: `0 12px 40px ${cert.color}18` }}
+      whileHover={{ y: -5, boxShadow: `0 12px 40px rgba(${cert.rgb}, 0.09)` }}
       className="glass rounded-2xl p-6 flex flex-col gap-4 group cursor-default"
-      style={{ border: `1px solid ${cert.color}18`, transition: 'all 0.3s ease' }}
+      style={{ border: `1px solid rgba(${cert.rgb}, 0.09)`, transition: 'all 0.3s ease' }}
     >
       {/* Header */}
       <div className="flex items-start gap-4">
         <div
           className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110"
           style={{
-            background: `${cert.color}15`,
-            border: `1px solid ${cert.color}40`,
-            boxShadow: `0 0 16px ${cert.color}20`,
+            background: `rgba(${cert.rgb}, 0.08)`,
+            border: `1px solid rgba(${cert.rgb}, 0.25)`,
+            boxShadow: `0 0 16px rgba(${cert.rgb}, 0.13)`,
           }}
         >
           <Icon size={20} style={{ color: cert.color }} />
@@ -93,7 +93,7 @@ function CertCard({ cert, index }) {
           <div className="flex items-center gap-2 flex-wrap mb-1">
             <span
               className="text-xs font-mono px-2 py-0.5 rounded-full"
-              style={{ background: `${cert.color}12`, color: cert.color, border: `1px solid ${cert.color}25` }}
+              style={{ background: `rgba(${cert.rgb}, 0.07)`, color: cert.color, border: `1px solid rgba(${cert.rgb}, 0.15)` }}
             >
               {cert.category}
             </span>
@@ -113,7 +113,7 @@ function CertCard({ cert, index }) {
           <span
             key={skill}
             className="text-xs px-2.5 py-1 rounded-full font-mono"
-            style={{ background: `${cert.color}10`, color: cert.color, border: `1px solid ${cert.color}25` }}
+            style={{ background: `rgba(${cert.rgb}, 0.06)`, color: cert.color, border: `1px solid rgba(${cert.rgb}, 0.15)` }}
           >
             {skill}
           </span>
@@ -149,12 +149,12 @@ export default function Certifications() {
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
-          <p className="text-sm font-mono mb-3" style={{ color: '#ff6b35' }}>
+          <p className="text-sm font-mono mb-3" style={{ color: 'var(--x1)' }}>
             {'// 04. CREDENTIALS'}
           </p>
           <h2 className="text-3xl sm:text-5xl font-black text-white mb-5">
             Education &{' '}
-            <span style={{ color: '#00f5ff' }}>Certifications</span>
+            <span style={{ color: 'var(--c1)' }}>Certifications</span>
           </h2>
           <p className="text-white/50 max-w-xl mx-auto">
             Formal education meets industry-recognised credentials, a well-rounded foundation for complex development challenges.
@@ -169,17 +169,17 @@ export default function Certifications() {
           transition={{ duration: 0.7 }}
           className="glass rounded-2xl p-8 mb-12"
           style={{
-            border: `1px solid ${edu.color}30`,
-            background: `linear-gradient(135deg, ${edu.color}06 0%, rgba(255,255,255,0.02) 100%)`,
+            border: `1px solid rgba(${edu.rgb}, 0.19)`,
+            background: `linear-gradient(135deg, rgba(${edu.rgb}, 0.02) 0%, rgba(var(--fg-rgb),0.02) 100%)`,
           }}
         >
           <div className="flex flex-col md:flex-row gap-6 items-start">
             <div
               className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0"
               style={{
-                background: `${edu.color}15`,
-                border: `2px solid ${edu.color}50`,
-                boxShadow: `0 0 30px ${edu.color}25`,
+                background: `rgba(${edu.rgb}, 0.08)`,
+                border: `2px solid rgba(${edu.rgb}, 0.31)`,
+                boxShadow: `0 0 30px rgba(${edu.rgb}, 0.15)`,
               }}
             >
               <EduIcon size={28} style={{ color: edu.color }} />
@@ -188,7 +188,7 @@ export default function Certifications() {
               <div className="flex flex-wrap items-center gap-3 mb-2">
                 <span
                   className="text-xs font-mono px-3 py-1 rounded-full"
-                  style={{ background: `${edu.color}15`, color: edu.color, border: `1px solid ${edu.color}30` }}
+                  style={{ background: `rgba(${edu.rgb}, 0.08)`, color: edu.color, border: `1px solid rgba(${edu.rgb}, 0.19)` }}
                 >
                   {edu.type}
                 </span>
@@ -226,21 +226,21 @@ export default function Certifications() {
           <h3 className="text-lg font-bold text-white mb-6 text-center">Proficiency Overview</h3>
           <div className="grid sm:grid-cols-2 gap-5">
             {[
-              { label: 'React / Next.js',  level: 90, color: '#00f5ff' },
-              { label: 'Node.js / Express', level: 88, color: '#00f5ff' },
-              { label: 'Python / FastAPI',  level: 85, color: '#bf00ff' },
-              { label: 'MongoDB / SQL',     level: 82, color: '#bf00ff' },
-              { label: 'Docker / DevOps',  level: 75, color: '#39ff14' },
-              { label: 'NLP / AI Systems', level: 78, color: '#39ff14' },
-              { label: 'Mathematics',       level: 92, color: '#ff6b35' },
-              { label: 'Team Leadership',   level: 87, color: '#ff6b35' },
+              { label: 'React / Next.js',  level: 90, color: 'var(--c1)',  rgb: 'var(--c1-rgb)' },
+              { label: 'Node.js / Express', level: 88, color: 'var(--c1)',  rgb: 'var(--c1-rgb)' },
+              { label: 'Python / FastAPI',  level: 85, color: 'var(--c2)',  rgb: 'var(--c2-rgb)' },
+              { label: 'MongoDB / SQL',     level: 82, color: 'var(--c2)',  rgb: 'var(--c2-rgb)' },
+              { label: 'Docker / DevOps',  level: 75, color: 'var(--c3)',  rgb: 'var(--c3-rgb)' },
+              { label: 'NLP / AI Systems', level: 78, color: 'var(--c3)',  rgb: 'var(--c3-rgb)' },
+              { label: 'Mathematics',       level: 92, color: 'var(--x1)',  rgb: 'var(--x1-rgb)' },
+              { label: 'Team Leadership',   level: 87, color: 'var(--x1)',  rgb: 'var(--x1-rgb)' },
             ].map((skill, i) => (
               <div key={skill.label}>
                 <div className="flex justify-between text-sm mb-1.5">
                   <span className="text-white/60">{skill.label}</span>
                   <span className="font-mono text-xs" style={{ color: skill.color }}>{skill.level}%</span>
                 </div>
-                <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.06)' }}>
+                <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'rgba(var(--fg-rgb),0.06)' }}>
                   <motion.div
                     initial={{ width: 0 }}
                     whileInView={{ width: `${skill.level}%` }}
@@ -248,8 +248,8 @@ export default function Certifications() {
                     transition={{ duration: 1, delay: i * 0.07, ease: 'easeOut' }}
                     className="h-full rounded-full"
                     style={{
-                      background: `linear-gradient(90deg, ${skill.color}, ${skill.color}88)`,
-                      boxShadow: `0 0 8px ${skill.color}60`,
+                      background: `linear-gradient(90deg, ${skill.color}, rgba(${skill.rgb}, 0.53))`,
+                      boxShadow: `0 0 8px rgba(${skill.rgb}, 0.38)`,
                     }}
                   />
                 </div>

@@ -18,11 +18,11 @@ const TO_EMAIL            = 'njorogekelvin2022@gmail.com';
 // ─────────────────────────────────────────────────────────────────────────────
 
 const SOCIALS = [
-  { icon: GithubIcon,   label: 'GitHub',   href: 'https://github.com/Vokeh254',                          color: '#e2e8f0' },
+  { icon: GithubIcon,   label: 'GitHub',   href: 'https://github.com/Vokeh254',                          color: 'var(--fg)' },
   { icon: LinkedinIcon, label: 'LinkedIn', href: 'https://www.linkedin.com/in/kelvin-njoroge-037719271', color: '#0a66c2' },
-  { icon: TwitterIcon,  label: 'Twitter',  href: 'https://x.com/Kelvin-njoroge',                         color: '#e2e8f0' },
+  { icon: TwitterIcon,  label: 'Twitter',  href: 'https://x.com/Kelvin-njoroge',                         color: 'var(--fg)' },
   { icon: YoutubeIcon,  label: 'YouTube',  href: 'https://www.youtube.com/@TruCoder_1ob',                color: '#ff0000' },
-  { icon: Mail,         label: 'Email',    href: 'mailto:njorogekelvin2022@gmail.com',                   color: '#00f5ff' },
+  { icon: Mail,         label: 'Email',    href: 'mailto:njorogekelvin2022@gmail.com',                   color: 'var(--c1)',  rgb: 'var(--c1-rgb)' },
 ];
 
 export default function Contact() {
@@ -81,12 +81,12 @@ export default function Contact() {
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
-          <p className="text-sm font-mono mb-3" style={{ color: '#00f5ff' }}>
+          <p className="text-sm font-mono mb-3" style={{ color: 'var(--c1)' }}>
             {'// 06. CONTACT'}
           </p>
           <h2 className="text-3xl sm:text-5xl font-black text-white mb-5">
             Let's Build{' '}
-            <span style={{ color: '#00f5ff' }}>Something</span>
+            <span style={{ color: 'var(--c1)' }}>Something</span>
           </h2>
           <p className="text-white/50 max-w-xl mx-auto">
             Whether it's a new project, collaboration, or just a chat about tech — I'd love to hear from you.
@@ -104,10 +104,10 @@ export default function Contact() {
           >
             {/* Contact info cards */}
             {[
-              { icon: Mail,    label: 'Email',    value: 'njorogekelvin2022@gmail.com', color: '#00f5ff' },
-              { icon: MapPin,  label: 'Location', value: 'Nairobi, Kenya',         color: '#bf00ff' },
-              { icon: MessageSquare, label: 'Response', value: 'Within 24 hours', color: '#39ff14' },
-            ].map(({ icon: Icon, label, value, color }, i) => (
+              { icon: Mail,    label: 'Email',    value: 'njorogekelvin2022@gmail.com', color: 'var(--c1)',  rgb: 'var(--c1-rgb)' },
+              { icon: MapPin,  label: 'Location', value: 'Nairobi, Kenya',         color: 'var(--c2)',  rgb: 'var(--c2-rgb)' },
+              { icon: MessageSquare, label: 'Response', value: 'Within 24 hours', color: 'var(--c3)',  rgb: 'var(--c3-rgb)' },
+            ].map(({ icon: Icon, label, value, color, rgb: crgb }, i) => (
               <motion.div
                 key={label}
                 initial={{ opacity: 0, x: -20 }}
@@ -115,11 +115,11 @@ export default function Contact() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 className="glass rounded-xl p-5 flex items-center gap-4"
-                style={{ border: `1px solid ${color}20` }}
+                style={{ border: `1px solid rgba(${crgb}, 0.13)` }}
               >
                 <div
                   className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{ background: `${color}12`, border: `1px solid ${color}30` }}
+                  style={{ background: `rgba(${crgb}, 0.07)`, border: `1px solid rgba(${crgb}, 0.19)` }}
                 >
                   <Icon size={18} style={{ color }} />
                 </div>
@@ -137,16 +137,16 @@ export default function Contact() {
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
               className="glass rounded-xl p-5"
-              style={{ border: '1px solid rgba(57,255,20,0.2)' }}
+              style={{ border: '1px solid rgba(var(--c3-rgb),0.2)' }}
             >
               <div className="flex items-center gap-2 mb-3">
                 <motion.span
                   animate={{ scale: [1, 1.5, 1], opacity: [0.6, 1, 0.6] }}
                   transition={{ repeat: Infinity, duration: 1.5 }}
                   className="w-2.5 h-2.5 rounded-full"
-                  style={{ background: '#39ff14', boxShadow: '0 0 8px #39ff14' }}
+                  style={{ background: 'var(--c3)', boxShadow: '0 0 8px var(--c3)' }}
                 />
-                <span className="text-sm font-semibold" style={{ color: '#39ff14' }}>Open to Opportunities</span>
+                <span className="text-sm font-semibold" style={{ color: 'var(--c3)' }}>Open to Opportunities</span>
               </div>
               <p className="text-xs text-white/45 leading-relaxed">
                 Currently open to full-time, contract, or freelance roles in Full-Stack or AI/ML development.
@@ -157,15 +157,15 @@ export default function Contact() {
             <div>
               <p className="text-xs font-mono text-white/30 mb-3">FIND ME ONLINE</p>
               <div className="flex gap-3">
-                {SOCIALS.map(({ icon: Icon, label, href, color }) => (
+                {SOCIALS.map(({ icon: Icon, label, href }) => (
                   <motion.a
                     key={label}
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ scale: 1.15, boxShadow: `0 0 20px ${color}50` }}
+                    whileHover={{ scale: 1.15, boxShadow: `0 0 20px rgba(var(--c1-rgb), 0.31)` }}
                     className="w-11 h-11 rounded-xl glass flex items-center justify-center transition-all duration-300"
-                    style={{ color: 'rgba(255,255,255,0.45)' }}
+                    style={{ color: 'rgba(var(--fg-rgb),0.45)' }}
                     aria-label={label}
                   >
                     <Icon size={18} />
@@ -183,7 +183,7 @@ export default function Contact() {
             transition={{ duration: 0.7 }}
             className="lg:col-span-3"
           >
-            <div className="glass rounded-2xl p-8" style={{ border: '1px solid rgba(0,245,255,0.15)' }}>
+            <div className="glass rounded-2xl p-8" style={{ border: '1px solid rgba(var(--c1-rgb),0.15)' }}>
               {sent ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
@@ -198,9 +198,9 @@ export default function Contact() {
                     whileHover={{ scale: 1.05 }}
                     className="mt-4 px-6 py-2.5 rounded-xl text-sm font-semibold"
                     style={{
-                      background: 'rgba(0,245,255,0.1)',
-                      border: '1px solid rgba(0,245,255,0.3)',
-                      color: '#00f5ff',
+                      background: 'rgba(var(--c1-rgb),0.1)',
+                      border: '1px solid rgba(var(--c1-rgb),0.3)',
+                      color: 'var(--c1)',
                     }}
                   >
                     Send Another
@@ -221,8 +221,8 @@ export default function Contact() {
                         placeholder="Jane Doe"
                         className="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-white/20 outline-none transition-all duration-300 focus:border-cyan-400/50"
                         style={{
-                          background: 'rgba(255,255,255,0.04)',
-                          border: '1px solid rgba(255,255,255,0.1)',
+                          background: 'rgba(var(--fg-rgb),0.04)',
+                          border: '1px solid rgba(var(--fg-rgb),0.1)',
                         }}
                       />
                     </div>
@@ -238,8 +238,8 @@ export default function Contact() {
                         placeholder="jane@example.com"
                         className="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-white/20 outline-none transition-all duration-300"
                         style={{
-                          background: 'rgba(255,255,255,0.04)',
-                          border: '1px solid rgba(255,255,255,0.1)',
+                          background: 'rgba(var(--fg-rgb),0.04)',
+                          border: '1px solid rgba(var(--fg-rgb),0.1)',
                         }}
                       />
                     </div>
@@ -257,8 +257,8 @@ export default function Contact() {
                       placeholder="Project Inquiry / Collaboration"
                       className="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-white/20 outline-none transition-all duration-300"
                       style={{
-                        background: 'rgba(255,255,255,0.04)',
-                        border: '1px solid rgba(255,255,255,0.1)',
+                        background: 'rgba(var(--fg-rgb),0.04)',
+                        border: '1px solid rgba(var(--fg-rgb),0.1)',
                       }}
                     />
                   </div>
@@ -275,8 +275,8 @@ export default function Contact() {
                       placeholder="Tell me about your project..."
                       className="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-white/20 outline-none transition-all duration-300 resize-none"
                       style={{
-                        background: 'rgba(255,255,255,0.04)',
-                        border: '1px solid rgba(255,255,255,0.1)',
+                        background: 'rgba(var(--fg-rgb),0.04)',
+                        border: '1px solid rgba(var(--fg-rgb),0.1)',
                       }}
                     />
                   </div>
@@ -296,15 +296,15 @@ export default function Contact() {
                   <motion.button
                     type="submit"
                     disabled={sending}
-                    whileHover={{ scale: 1.02, boxShadow: '0 0 30px #00f5ff40' }}
+                    whileHover={{ scale: 1.02, boxShadow: '0 0 30px rgba(var(--c1-rgb), 0.25)' }}
                     whileTap={{ scale: 0.98 }}
                     className="flex items-center justify-center gap-3 py-4 rounded-xl font-semibold text-sm transition-all duration-300 disabled:opacity-60"
                     style={{
                       background: sending
-                        ? 'rgba(0,245,255,0.08)'
-                        : 'rgba(0,245,255,0.08)',
-                      border: '1px solid rgba(0,245,255,0.4)',
-                      color: '#00f5ff',
+                        ? 'rgba(var(--c1-rgb),0.08)'
+                        : 'rgba(var(--c1-rgb),0.08)',
+                      border: '1px solid rgba(var(--c1-rgb),0.4)',
+                      color: 'var(--c1)',
                     }}
                   >
                     {sending ? (

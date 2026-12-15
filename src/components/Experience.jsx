@@ -8,7 +8,7 @@ const TIMELINE = [
     company: 'JHub Africa',
     location: 'Nairobi, Kenya',
     period: 'June 2025 — September 2025',
-    color: '#00f5ff',
+    color: 'var(--c1)',  rgb: 'var(--c1-rgb)',
     type: 'Full-time',
     description:
       'Served as the technical Team Lead for "Epigent," directing an agile development team through the architecture and implementation of specialized disease modeling and agent-based simulation software.',
@@ -25,7 +25,7 @@ const TIMELINE = [
     company: 'Jomo Kenyatta University of Agriculture and Technology (JKUAT)',
     location: 'Nairobi, Kenya',
     period: 'Academic Year 2025 / 2026',
-    color: '#bf00ff',
+    color: 'var(--c2)',  rgb: 'var(--c2-rgb)',
     type: 'Final Year Project',
     description:
       'Directed end-to-end development of an AI-powered conversational appointment and booking agent designed to conduct fluid, natural language interactions with patients.',
@@ -42,7 +42,7 @@ const TIMELINE = [
     company: 'Homesage Africa',
     location: 'Nairobi, Kenya',
     period: 'April 2024 — September 2024',
-    color: '#39ff14',
+    color: 'var(--c3)',  rgb: 'var(--c3-rgb)',
     type: 'Contract',
     description:
       'Designed, developed, and maintained responsive, high-performance websites and collaborated directly with UI/UX designers to translate wireframes into pixel-perfect production code.',
@@ -59,7 +59,7 @@ const TIMELINE = [
     company: 'Global College',
     location: 'Nairobi, Kenya',
     period: 'June 2024 — August 2024',
-    color: '#ff6b35',
+    color: 'var(--x1)',  rgb: 'var(--x1-rgb)',
     type: 'Internship',
     description:
       'Delivered tier-1 and tier-2 technical support and designed onboarding training sessions for staff and students to streamline proficiency with ICT tools and campus systems.',
@@ -76,7 +76,7 @@ const TIMELINE = [
     company: 'Bennittoh Tutors',
     location: 'Remote',
     period: 'January 2024 — April 2024',
-    color: '#00f5ff',
+    color: 'var(--c1)',  rgb: 'var(--c1-rgb)',
     type: 'Founder',
     description:
       'Founded and managed a remote academic support initiative, designing personalised, metrics-driven instruction to strengthen student core weaknesses.',
@@ -110,9 +110,9 @@ function TimelineItem({ item, index, isLast }) {
           transition={{ duration: 0.5, delay: index * 0.15 + 0.2 }}
           className="relative flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center z-10"
           style={{
-            background: `${item.color}15`,
+            background: `rgba(${item.rgb}, 0.08)`,
             border: `2px solid ${item.color}`,
-            boxShadow: `0 0 20px ${item.color}50`,
+            boxShadow: `0 0 20px rgba(${item.rgb}, 0.31)`,
           }}
         >
           <Briefcase size={18} style={{ color: item.color }} />
@@ -133,7 +133,7 @@ function TimelineItem({ item, index, isLast }) {
             transition={{ duration: 0.8, delay: index * 0.15 + 0.4 }}
             className="w-px flex-1 mt-2 origin-top"
             style={{
-              background: `linear-gradient(to bottom, ${item.color}50, transparent)`,
+              background: `linear-gradient(to bottom, rgba(${item.rgb}, 0.31), transparent)`,
               minHeight: '60px',
             }}
           />
@@ -143,10 +143,10 @@ function TimelineItem({ item, index, isLast }) {
       {/* Card */}
       <div className="flex-1 pb-12">
         <motion.div
-          whileHover={{ y: -4, boxShadow: `0 8px 40px ${item.color}20` }}
+          whileHover={{ y: -4, boxShadow: `0 8px 40px rgba(${item.rgb}, 0.13)` }}
           transition={{ duration: 0.25 }}
           className="glass rounded-2xl p-6 cursor-default"
-          style={{ border: `1px solid ${item.color}20` }}
+          style={{ border: `1px solid rgba(${item.rgb}, 0.13)` }}
         >
           {/* Header */}
           <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
@@ -158,7 +158,7 @@ function TimelineItem({ item, index, isLast }) {
                 </span>
                 <span className="text-white/30">·</span>
                 <span className="text-xs px-2 py-0.5 rounded-full font-mono"
-                  style={{ background: `${item.color}15`, color: item.color, border: `1px solid ${item.color}30` }}
+                  style={{ background: `rgba(${item.rgb}, 0.08)`, color: item.color, border: `1px solid rgba(${item.rgb}, 0.19)` }}
                 >
                   {item.type}
                 </span>
@@ -194,8 +194,8 @@ function TimelineItem({ item, index, isLast }) {
                 key={tech}
                 className="px-3 py-1 rounded-full text-xs font-mono"
                 style={{
-                  background: `${item.color}10`,
-                  border: `1px solid ${item.color}25`,
+                  background: `rgba(${item.rgb}, 0.06)`,
+                  border: `1px solid rgba(${item.rgb}, 0.15)`,
                   color: item.color,
                 }}
               >
@@ -224,12 +224,12 @@ export default function Experience() {
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
-          <p className="text-sm font-mono mb-3" style={{ color: '#bf00ff' }}>
+          <p className="text-sm font-mono mb-3" style={{ color: 'var(--c2)' }}>
             {'// 02. EXPERIENCE'}
           </p>
           <h2 className="text-3xl sm:text-5xl font-black text-white mb-5">
             Career{' '}
-            <span style={{ color: '#00f5ff' }}>Timeline</span>
+            <span style={{ color: 'var(--c1)' }}>Timeline</span>
           </h2>
           <p className="text-white/50 max-w-xl mx-auto">
             Building real-world products that sit at the intersection of AI research and software development.

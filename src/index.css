@@ -24,6 +24,9 @@
     --x1: #ff6b35;
     --x2: #ff0080;
     --x3: #ffd700;
+    --x1-rgb: 255, 107, 53;
+    --x2-rgb: 255, 0, 128;
+    --x3-rgb: 255, 215, 0;
     /* structure */
     --bg: #050816;
     --bg-rgb: 5, 8, 22;
@@ -50,6 +53,9 @@
     --x1: #ff2d95;
     --x2: #00ffd0;
     --x3: #faff00;
+    --x1-rgb: 255, 45, 149;
+    --x2-rgb: 0, 255, 208;
+    --x3-rgb: 250, 255, 0;
     --bg: #0d0221;
     --bg-rgb: 13, 2, 33;
     --surface: #190538;
@@ -74,6 +80,9 @@
     --x1: #ea580c;
     --x2: #db2777;
     --x3: #b45309;
+    --x1-rgb: 234, 88, 12;
+    --x2-rgb: 219, 39, 119;
+    --x3-rgb: 180, 83, 9;
     --bg: #eef2f7;
     --bg-rgb: 238, 242, 247;
     --surface: #e2e8f0;
@@ -98,6 +107,9 @@
     --x1: #ffb000;
     --x2: #00ffaa;
     --x3: #ffd700;
+    --x1-rgb: 255, 176, 0;
+    --x2-rgb: 0, 255, 170;
+    --x3-rgb: 255, 215, 0;
     --bg: #010c07;
     --bg-rgb: 1, 12, 7;
     --surface: #04170e;
@@ -122,6 +134,9 @@
     --x1: #ff6b35;
     --x2: #ff0080;
     --x3: #ffd700;
+    --x1-rgb: 255, 107, 53;
+    --x2-rgb: 255, 0, 128;
+    --x3-rgb: 255, 215, 0;
     --bg: #1c0b12;
     --bg-rgb: 28, 11, 18;
     --surface: #2a1220;
@@ -140,7 +155,7 @@
     background-color: var(--bg);
     color: var(--fg);
     font-family: 'Inter', 'Segoe UI', sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;   /* clip (not hidden) keeps compositor-driven scrolling */
     cursor: none;
     transition: background-color 0.45s ease, color 0.45s ease;
   }
@@ -180,6 +195,53 @@
   [data-theme] [class~="text-white"] [class~="text-white"],
   [data-theme] [class*="text-white/"] [class*="text-white/"] {
     /* keep nested inheritance from double-muting */
+  }
+
+  /* White-alpha utility overrides for non-dark themes */
+  [data-theme] [class*="border-white/"] {
+    border-color: rgba(var(--fg-rgb), 0.09) !important;
+  }
+  [data-theme] [class*="placeholder-white/"]::placeholder {
+    color: rgba(var(--fg-rgb), 0.35) !important;
+  }
+
+  /* ── Mobile / touch performance ────────────────────────────────────────
+     backdrop-filter blur is extremely expensive on mobile GPUs and is the
+     main cause of sluggish scrolling. Replace with a solid tint on phones. */
+  @media (max-width: 768px), (pointer: coarse) {
+    .glass {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: rgba(var(--fg-rgb), 0.05);
+    }
+    .glass-hover:hover {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: rgba(var(--fg-rgb), 0.08);
+    }
+  }
+
+  /* Restore the native cursor on touch devices (custom star is disabled) */
+  @media (pointer: coarse) {
+    html, body, a, button, [role="button"], input, textarea, select, label {
+      cursor: auto !important;
+    }
+  }
+
+  /* Skip painting off-screen sections — big scroll win on phones */
+  section[id] {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+
+  /* Respect reduced-motion preference: kill loops and transitions */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   /* Smooth theme swap: transitions enabled only while swapping */

@@ -3,6 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
+const IS_MOBILE =
+  typeof window !== 'undefined' &&
+  (window.matchMedia?.('(max-width: 768px)').matches ||
+   window.matchMedia?.('(pointer: coarse)').matches);
+
 const NAV_LINKS = [
   { label: 'About',          href: '#about' },
   { label: 'Experience',     href: '#experience' },
@@ -56,8 +61,10 @@ export default function Navbar() {
         transition={{ duration: 0.6, delay: 0.2 }}
         className="fixed top-0 left-0 right-0 z-50 px-6 py-4"
         style={{
-          background: scrolled ? 'rgba(var(--bg-rgb), 0.85)' : 'transparent',
-          backdropFilter: scrolled ? 'blur(20px)' : 'none',
+          background: scrolled
+            ? (IS_MOBILE ? 'rgba(var(--bg-rgb), 0.94)' : 'rgba(var(--bg-rgb), 0.85)')
+            : 'transparent',
+          backdropFilter: scrolled && !IS_MOBILE ? 'blur(20px)' : 'none',
           borderBottom: scrolled ? '1px solid rgba(var(--fg-rgb), 0.06)' : 'none',
           transition: 'all 0.4s ease',
         }}
@@ -159,9 +166,8 @@ export default function Navbar() {
             transition={{ type: 'spring', stiffness: 260, damping: 28 }}
             className="fixed top-0 right-0 bottom-0 w-72 z-40 flex flex-col pt-24 pb-8 px-6"
             style={{
-              background: 'rgba(5,8,22,0.97)',
-              backdropFilter: 'blur(24px)',
-              borderLeft: '1px solid rgba(0,245,255,0.1)',
+              background: 'rgba(var(--bg-rgb), 0.98)',
+              borderLeft: '1px solid rgba(var(--c1-rgb), 0.1)',
             }}
           >
             <ul className="flex flex-col gap-2">
@@ -177,8 +183,8 @@ export default function Navbar() {
                     onClick={e => handleNavClick(e, href)}
                     className="block px-4 py-3 rounded-xl text-base font-medium transition-all"
                     style={{
-                      color: activeSection === href.replace('#', '') ? '#00f5ff' : 'rgba(255,255,255,0.7)',
-                      background: activeSection === href.replace('#', '') ? 'rgba(0,245,255,0.08)' : 'transparent',
+                      color: activeSection === href.replace('#', '') ? 'var(--c1)' : 'var(--tx-muted)',
+                      background: activeSection === href.replace('#', '') ? 'rgba(var(--c1-rgb), 0.08)' : 'transparent',
                     }}
                   >
                     {label}

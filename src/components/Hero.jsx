@@ -38,11 +38,17 @@ function useTypingEffect(words) {
 }
 
 // Deterministic particles — no Math.random() to avoid hydration jitter
-const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
+// Mobile gets fewer floating particles (cheaper compositing while scrolling)
+const IS_MOBILE =
+  typeof window !== 'undefined' &&
+  (window.matchMedia?.('(max-width: 768px)').matches ||
+   window.matchMedia?.('(pointer: coarse)').matches);
+
+const PARTICLES = Array.from({ length: IS_MOBILE ? 8 : 18 }, (_, i) => ({
   w:     2 + (i % 3),
   left:  `${(i * 5.55) % 100}%`,
   top:   `${(i * 7.77) % 100}%`,
-  color: i % 3 === 0 ? '#00f5ff' : i % 3 === 1 ? '#bf00ff' : '#39ff14',
+  color: i % 3 === 0 ? 'var(--c1)' : i % 3 === 1 ? 'var(--c2)' : 'var(--c3)',
   dur:   3 + (i % 4),
   delay: (i * 0.17) % 3,
 }));
@@ -97,9 +103,9 @@ export default function Hero() {
                 animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
                 transition={{ repeat: Infinity, duration: 1.5 }}
                 className="w-2 h-2 rounded-full"
-                style={{ background: '#39ff14', boxShadow: '0 0 8px #39ff14' }}
+                style={{ background: 'var(--c3)', boxShadow: '0 0 8px var(--c3)' }}
               />
-              <span style={{ color: '#39ff14' }}>Available for hire</span>
+              <span style={{ color: 'var(--c3)' }}>Available for hire</span>
             </div>
           </motion.div>
 
@@ -118,11 +124,11 @@ export default function Hero() {
             className="text-xl sm:text-2xl font-bold mb-5 h-9 flex items-center"
           >
             <span className="text-white/50 mr-2">A</span>
-            <span style={{ color: '#00f5ff', textShadow: '0 0 18px #00f5ff60' }}>{typed}</span>
+            <span style={{ color: 'var(--c1)', textShadow: '0 0 18px rgba(var(--c1-rgb), 0.38)' }}>{typed}</span>
             <motion.span
               animate={{ opacity: [1, 0, 1] }}
               transition={{ repeat: Infinity, duration: 0.8 }}
-              style={{ color: '#00f5ff' }}
+              style={{ color: 'var(--c1)' }}
             >|</motion.span>
           </motion.div>
 
@@ -131,8 +137,8 @@ export default function Hero() {
             variants={itemVariants}
             className="text-base sm:text-lg text-white/50 max-w-xl mb-9 leading-relaxed"
           >
-            Bridging <span style={{ color: '#00f5ff' }}>algorithmic logic</span> with{' '}
-            <span style={{ color: '#00f5ff' }}>full-stack development</span> to ship
+            Bridging <span style={{ color: 'var(--c1)' }}>algorithmic logic</span> with{' '}
+            <span style={{ color: 'var(--c1)' }}>full-stack development</span> to ship
             intelligent, high-performance products — from disease simulation models to
             conversational AI healthcare systems.
           </motion.p>
@@ -142,13 +148,13 @@ export default function Hero() {
             <motion.a
               href="#projects"
               onClick={e => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); }}
-              whileHover={{ scale: 1.05, boxShadow: '0 0 28px #00f5ff55' }}
+              whileHover={{ scale: 1.05, boxShadow: '0 0 28px rgba(var(--c1-rgb), 0.33)' }}
               whileTap={{ scale: 0.97 }}
               className="px-7 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 animate-neon-pulse"
               style={{
-                background: 'rgba(0,245,255,0.07)',
-                border: '1px solid #00f5ff',
-                color: '#00f5ff',
+                background: 'rgba(var(--c1-rgb),0.07)',
+                border: '1px solid var(--c1)',
+                color: 'var(--c1)',
               }}
             >
               View My Work
@@ -156,13 +162,13 @@ export default function Hero() {
             <motion.a
               href="#contact"
               onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
-              whileHover={{ scale: 1.05, boxShadow: '0 0 28px #7c3aed55' }}
+              whileHover={{ scale: 1.05, boxShadow: '0 0 28px rgba(var(--c2b-rgb), 0.33)' }}
               whileTap={{ scale: 0.97 }}
               className="px-7 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300"
               style={{
-                background: '#7c3aed',
+                background: 'var(--c2b)',
                 color: '#fff',
-                boxShadow: '0 0 16px #7c3aed35',
+                boxShadow: '0 0 16px rgba(var(--c2b-rgb), 0.21)',
               }}
             >
               Let's Connect
@@ -182,9 +188,9 @@ export default function Hero() {
                 href={href}
                 target={href.startsWith('http') ? '_blank' : undefined}
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.18, color: '#00f5ff' }}
+                whileHover={{ scale: 1.18, color: 'var(--c1)' }}
                 className="w-10 h-10 rounded-xl glass flex items-center justify-center transition-all duration-300"
-                style={{ color: 'rgba(255,255,255,0.45)', border: '1px solid rgba(255,255,255,0.08)' }}
+                style={{ color: 'rgba(var(--fg-rgb),0.45)', border: '1px solid rgba(var(--fg-rgb),0.08)' }}
                 aria-label={label}
               >
                 <Icon size={17} />
@@ -198,7 +204,7 @@ export default function Hero() {
               <span
                 key={tech}
                 className="px-3 py-1 rounded-full text-xs font-mono glass"
-                style={{ border: '1px solid rgba(0,245,255,0.14)', color: 'rgba(255,255,255,0.45)' }}
+                style={{ border: '1px solid rgba(var(--c1-rgb),0.14)', color: 'rgba(var(--fg-rgb),0.45)' }}
               >
                 {tech}
               </span>
@@ -218,22 +224,22 @@ export default function Hero() {
             {/* Outer ambient glow */}
             <div
               className="absolute -inset-6 rounded-3xl blur-2xl opacity-25 pointer-events-none"
-              style={{ background: 'radial-gradient(circle, #00f5ff 0%, transparent 70%)' }}
+              style={{ background: 'radial-gradient(circle, var(--c1) 0%, transparent 70%)' }}
             />
 
             {/* Corner accent lines */}
             {/* Top-left */}
             <div className="absolute -top-3 -left-3 w-8 h-8 pointer-events-none"
-              style={{ borderTop: '2px solid #00f5ff', borderLeft: '2px solid #00f5ff', borderRadius: '4px 0 0 0' }} />
+              style={{ borderTop: '2px solid var(--c1)', borderLeft: '2px solid var(--c1)', borderRadius: '4px 0 0 0' }} />
             {/* Top-right */}
             <div className="absolute -top-3 -right-3 w-8 h-8 pointer-events-none"
-              style={{ borderTop: '2px solid #00f5ff', borderRight: '2px solid #00f5ff', borderRadius: '0 4px 0 0' }} />
+              style={{ borderTop: '2px solid var(--c1)', borderRight: '2px solid var(--c1)', borderRadius: '0 4px 0 0' }} />
             {/* Bottom-left */}
             <div className="absolute -bottom-3 -left-3 w-8 h-8 pointer-events-none"
-              style={{ borderBottom: '2px solid #00f5ff', borderLeft: '2px solid #00f5ff', borderRadius: '0 0 0 4px' }} />
+              style={{ borderBottom: '2px solid var(--c1)', borderLeft: '2px solid var(--c1)', borderRadius: '0 0 0 4px' }} />
             {/* Bottom-right */}
             <div className="absolute -bottom-3 -right-3 w-8 h-8 pointer-events-none"
-              style={{ borderBottom: '2px solid #00f5ff', borderRight: '2px solid #00f5ff', borderRadius: '0 0 4px 0' }} />
+              style={{ borderBottom: '2px solid var(--c1)', borderRight: '2px solid var(--c1)', borderRadius: '0 0 4px 0' }} />
 
             {/* Photo frame */}
             <div
@@ -241,8 +247,8 @@ export default function Hero() {
               style={{
                 width: 'clamp(260px, 30vw, 380px)',
                 aspectRatio: '3 / 4',
-                border: '1px solid rgba(0,245,255,0.25)',
-                boxShadow: '0 0 50px rgba(0,245,255,0.12), 0 20px 60px rgba(0,0,0,0.5)',
+                border: '1px solid rgba(var(--c1-rgb),0.25)',
+                boxShadow: '0 0 50px rgba(var(--c1-rgb),0.12), 0 20px 60px rgba(0,0,0,0.5)',
               }}
             >
               <img
@@ -255,7 +261,7 @@ export default function Hero() {
               {/* Subtle dark vignette at bottom for readability */}
               <div
                 className="absolute bottom-0 left-0 right-0 h-1/3 pointer-events-none"
-                style={{ background: 'linear-gradient(to top, rgba(5,8,22,0.6), transparent)' }}
+                style={{ background: 'linear-gradient(to top, rgba(var(--bg-rgb),0.6), transparent)' }}
               />
             </div>
 
@@ -265,8 +271,8 @@ export default function Hero() {
               transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
               className="absolute -bottom-5 -left-5 glass rounded-xl px-4 py-2.5 flex items-center gap-2.5"
               style={{
-                border: '1px solid rgba(0,245,255,0.3)',
-                boxShadow: '0 0 20px rgba(0,245,255,0.12)',
+                border: '1px solid rgba(var(--c1-rgb),0.3)',
+                boxShadow: '0 0 20px rgba(var(--c1-rgb),0.12)',
               }}
             >
               <span className="text-base">🤖</span>
@@ -282,8 +288,8 @@ export default function Hero() {
               transition={{ repeat: Infinity, duration: 3.5, ease: 'easeInOut', delay: 0.5 }}
               className="absolute -top-5 -right-5 glass rounded-xl px-4 py-2.5 flex items-center gap-2.5"
               style={{
-                border: '1px solid rgba(124,58,237,0.35)',
-                boxShadow: '0 0 20px rgba(124,58,237,0.12)',
+                border: '1px solid rgba(var(--c2b-rgb),0.35)',
+                boxShadow: '0 0 20px rgba(var(--c2b-rgb),0.12)',
               }}
             >
               <span className="text-base">📐</span>
@@ -296,15 +302,15 @@ export default function Hero() {
             {/* Live indicator */}
             <motion.div
               className="absolute top-4 left-4 flex items-center gap-1.5 px-2.5 py-1 rounded-full"
-              style={{ background: 'rgba(5,8,22,0.75)', border: '1px solid rgba(57,255,20,0.3)' }}
+              style={{ background: 'rgba(var(--bg-rgb),0.75)', border: '1px solid rgba(var(--c3-rgb),0.3)' }}
             >
               <motion.span
                 animate={{ scale: [1, 1.6, 1], opacity: [0.6, 1, 0.6] }}
                 transition={{ repeat: Infinity, duration: 1.5 }}
                 className="w-1.5 h-1.5 rounded-full"
-                style={{ background: '#39ff14', boxShadow: '0 0 6px #39ff14' }}
+                style={{ background: 'var(--c3)', boxShadow: '0 0 6px var(--c3)' }}
               />
-              <span className="text-[10px] font-mono" style={{ color: '#39ff14' }}>AVAILABLE</span>
+              <span className="text-[10px] font-mono" style={{ color: 'var(--c3)' }}>AVAILABLE</span>
             </motion.div>
           </div>
         </motion.div>
@@ -317,7 +323,7 @@ export default function Hero() {
         animate={{ opacity: 1, y: [0, 8, 0] }}
         transition={{ delay: 1.5, y: { repeat: Infinity, duration: 2 } }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer"
-        style={{ color: 'rgba(255,255,255,0.25)' }}
+        style={{ color: 'rgba(var(--fg-rgb),0.25)' }}
         aria-label="Scroll down"
       >
         <span className="text-[10px] font-mono tracking-widest">SCROLL</span>

@@ -5,23 +5,20 @@ const CHARS =
   'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&';
 
 const FONT_SIZE  = 14;
-const FPS        = 24;
-const FRAME_MS   = 1000 / FPS;
 const FADE_ALPHA = 0.05;
 
-export default function MatrixRain() {
-  const canvasRef = useRef(null);
-  const rafRef    = useRef(null);
+// How many rAF frames to skip between draw calls.
+// 2 = draws every 3rd frame ≈ 20fps — smooth rain without burning CPU.
+const SKIP_FRAMES = 2;
 
-  // All mutable loop state lives here — read by reference inside draw(),
-  // never destructured, so resize() replacements are always visible.
-  const S = useRef({
-    cols:     0,
-    drops:    [],   // current row index per column
-    W:        0,
-    H:        0,
-    lastTime: -Infinity,
-  });
+export default function MatrixRain() {
+  const canvasRef  = useRef(null);
+  const rafRef     = useRef(null);
+  const frameCount = useRef(0);
+
+  // All state lives on this single object — read by reference every frame,
+  // never captured into a local variable, so resize() is always visible.
+  const S = useRef({ cols: 0, drops: [], W: 0, H: 0 });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -33,18 +30,17 @@ export default function MatrixRain() {
       const H = window.innerHeight;
       canvas.width  = W;
       canvas.height = H;
-      const cols = Math.floor(W / FONT_SIZE);
+      const cols    = Math.floor(W / FONT_SIZE);
       const maxRows = Math.floor(H / FONT_SIZE);
 
-      // Write directly onto S.current so draw() always sees the latest values
       S.current.W    = W;
       S.current.H    = H;
       S.current.cols = cols;
       S.current.drops = Array.from({ length: cols }, () =>
         -Math.floor(Math.random() * maxRows * 2)
       );
-      S.current.lastTime = -Infinity; // let draw() run immediately after resize
 
+      // Fill background immediately so there's no white flash on mount
       ctx.fillStyle = '#010c07';
       ctx.fillRect(0, 0, W, H);
     }
@@ -52,23 +48,17 @@ export default function MatrixRain() {
     resize();
     window.addEventListener('resize', resize);
 
-    // Reset throttle when tab regains focus
-    function onVisibility() {
-      if (document.visibilityState === 'visible') S.current.lastTime = -Infinity;
-    }
-    document.addEventListener('visibilitychange', onVisibility);
-
-    function draw(now) {
+    function draw() {
       rafRef.current = requestAnimationFrame(draw);
 
-      const elapsed = now - S.current.lastTime;
-      if (elapsed < FRAME_MS) return;
-      S.current.lastTime = now - (elapsed % FRAME_MS);
+      // Throttle by skipping frames — no timestamp math that can drift
+      frameCount.current++;
+      if (frameCount.current % (SKIP_FRAMES + 1) !== 0) return;
 
-      // Always read from S.current — never from a captured local variable
       const { cols, drops, W, H } = S.current;
       if (!cols) return;
 
+      // Fade previous frame → comet tail effect
       ctx.fillStyle = `rgba(1, 12, 7, ${FADE_ALPHA})`;
       ctx.fillRect(0, 0, W, H);
 
@@ -77,24 +67,34 @@ export default function MatrixRain() {
       for (let i = 0; i < cols; i++) {
         const y = drops[i] * FONT_SIZE;
 
-        if (y > 0) {
+        if (y > 0 && y < H + FONT_SIZE) {
+          // Leading character — bright
           ctx.shadowColor = '#00ff41';
           ctx.shadowBlur  = 10;
           ctx.fillStyle   = '#e0ffe0';
-          ctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * FONT_SIZE, y);
+          ctx.fillText(
+            CHARS[Math.floor(Math.random() * CHARS.length)],
+            i * FONT_SIZE,
+            y,
+          );
 
+          // One step behind — solid green
           ctx.shadowBlur = 4;
           ctx.fillStyle  = '#00ff41';
-          ctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * FONT_SIZE, y - FONT_SIZE);
+          ctx.fillText(
+            CHARS[Math.floor(Math.random() * CHARS.length)],
+            i * FONT_SIZE,
+            y - FONT_SIZE,
+          );
 
           ctx.shadowBlur = 0;
         }
 
         drops[i]++;
 
-        // Reset column once it has cleared the bottom
-        if (drops[i] * FONT_SIZE > H + FONT_SIZE * 10 && Math.random() > 0.96) {
-          drops[i] = -Math.floor(Math.random() * (H / FONT_SIZE));
+        // Reset once column has fully exited below the canvas
+        if (drops[i] * FONT_SIZE > H + FONT_SIZE * 8 && Math.random() > 0.95) {
+          drops[i] = -Math.floor(Math.random() * Math.floor(H / FONT_SIZE));
         }
       }
     }
@@ -104,15 +104,21 @@ export default function MatrixRain() {
     return () => {
       cancelAnimationFrame(rafRef.current);
       window.removeEventListener('resize', resize);
-      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none"
-      style={{ zIndex: -10, opacity: 0.6 }}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        width: '100vw',
+        height: '100vh',
+        zIndex: -10,
+        opacity: 0.6,
+        pointerEvents: 'none',
+      }}
       aria-hidden="true"
     />
   );

@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
-import MatrixRain from './MatrixRain';
 
 // ── Mobile detection (constant for the session) ───────────────────────────────
 const IS_MOBILE =
@@ -15,14 +14,8 @@ const REDUCED_MOTION =
 export default function BackgroundBlobs() {
   const { themeId } = useTheme();
 
-  // ── Matrix theme: replace blobs with canvas rain ──────────────────────────
-  if (themeId === 'matrix') {
-    return (
-      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <MatrixRain />
-      </div>
-    );
-  }
+  // Matrix rain is mounted directly in App — nothing to render here
+  if (themeId === 'matrix') return null;
 
   // ── All other themes: animated gradient blobs ─────────────────────────────
   const blobs = IS_MOBILE

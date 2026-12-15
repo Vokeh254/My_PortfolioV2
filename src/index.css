@@ -229,10 +229,8 @@
   }
 
   /* Skip painting off-screen sections — big scroll win on phones */
-  section[id] {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 900px;
-  }
+  /* NOTE: content-visibility:auto is intentionally removed — it interferes   */
+  /* with fixed-position canvas rAF loops on Chromium-based browsers.         */
 
   /* Respect reduced-motion preference: kill loops and transitions */
   @media (prefers-reduced-motion: reduce) {

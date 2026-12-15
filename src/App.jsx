@@ -1,10 +1,11 @@
 import { useState, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
-import { ThemeProvider } from './context/ThemeContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import Preloader       from './components/Preloader';
 import Navbar          from './components/Navbar';
 import BackgroundBlobs from './components/BackgroundBlobs';
+import MatrixRain      from './components/MatrixRain';
 import Hero            from './components/Hero';
 import About           from './components/About';
 import Experience      from './components/Experience';
@@ -15,15 +16,17 @@ import Contact         from './components/Contact';
 import Footer          from './components/Footer';
 import CursorStar      from './components/CursorStar';
 
-export default function App() {
+// Inner component so it can access ThemeContext
+function Site() {
   const [loading, setLoading] = useState(true);
+  const { themeId } = useTheme();
 
   const handlePreloaderComplete = useCallback(() => {
     setLoading(false);
   }, []);
 
   return (
-    <ThemeProvider>
+    <>
       {/* Preloader */}
       <AnimatePresence>
         {loading && (
@@ -33,6 +36,9 @@ export default function App() {
 
       {/* Custom cursor — always mounted */}
       <CursorStar />
+
+      {/* Matrix rain — mounted at root, outside every container/overflow */}
+      {themeId === 'matrix' && <MatrixRain />}
 
       {/* Main site */}
       {!loading && (
@@ -59,6 +65,14 @@ export default function App() {
           <Footer />
         </motion.div>
       )}
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <Site />
     </ThemeProvider>
   );
 }

@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
-import { ThemeProvider, useTheme } from './context/ThemeContext';
+import { ThemeProvider } from './context/ThemeContext';
 import Preloader       from './components/Preloader';
 import Navbar          from './components/Navbar';
 import BackgroundBlobs from './components/BackgroundBlobs';
@@ -19,7 +19,6 @@ import CursorStar      from './components/CursorStar';
 // Inner component so it can access ThemeContext
 function Site() {
   const [loading, setLoading] = useState(true);
-  const { themeId } = useTheme();
 
   const handlePreloaderComplete = useCallback(() => {
     setLoading(false);
@@ -37,8 +36,8 @@ function Site() {
       {/* Custom cursor — always mounted */}
       <CursorStar />
 
-      {/* Matrix rain — mounted at root, outside every container/overflow */}
-      {themeId === 'matrix' && <MatrixRain />}
+      {/* Matrix rain — always mounted, activates via theme flag internally */}
+      <MatrixRain />
 
       {/* Main site */}
       {!loading && (

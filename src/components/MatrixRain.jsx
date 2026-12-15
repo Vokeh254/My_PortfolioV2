@@ -1,24 +1,22 @@
 import { useEffect, useRef } from 'react';
+import { useTheme } from '../context/ThemeContext';
 
 const CHARS =
   'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン' +
   'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&';
 
-const FONT_SIZE  = 14;
-const FADE_ALPHA = 0.05;
-
-// How many rAF frames to skip between draw calls.
-// 2 = draws every 3rd frame ≈ 20fps — smooth rain without burning CPU.
+const FONT_SIZE   = 14;
 const SKIP_FRAMES = 2;
+const FADE_ALPHA  = 0.05;
 
 export default function MatrixRain() {
+  const { themeId } = useTheme();
+  const isMatrix = themeId === 'matrix';
+
   const canvasRef  = useRef(null);
   const rafRef     = useRef(null);
   const frameCount = useRef(0);
-
-  // All state lives on this single object — read by reference every frame,
-  // never captured into a local variable, so resize() is always visible.
-  const S = useRef({ cols: 0, drops: [], W: 0, H: 0 });
+  const S = useRef({ cols: 0, drops: [], W: 0, H: 0, active: false });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -32,15 +30,12 @@ export default function MatrixRain() {
       canvas.height = H;
       const cols    = Math.floor(W / FONT_SIZE);
       const maxRows = Math.floor(H / FONT_SIZE);
-
       S.current.W    = W;
       S.current.H    = H;
       S.current.cols = cols;
       S.current.drops = Array.from({ length: cols }, () =>
         -Math.floor(Math.random() * maxRows * 2)
       );
-
-      // Fill background immediately so there's no white flash on mount
       ctx.fillStyle = '#010c07';
       ctx.fillRect(0, 0, W, H);
     }
@@ -51,14 +46,15 @@ export default function MatrixRain() {
     function draw() {
       rafRef.current = requestAnimationFrame(draw);
 
-      // Throttle by skipping frames — no timestamp math that can drift
+      // Only draw when matrix theme is active
+      if (!S.current.active) return;
+
       frameCount.current++;
       if (frameCount.current % (SKIP_FRAMES + 1) !== 0) return;
 
       const { cols, drops, W, H } = S.current;
       if (!cols) return;
 
-      // Fade previous frame → comet tail effect
       ctx.fillStyle = `rgba(1, 12, 7, ${FADE_ALPHA})`;
       ctx.fillRect(0, 0, W, H);
 
@@ -68,44 +64,50 @@ export default function MatrixRain() {
         const y = drops[i] * FONT_SIZE;
 
         if (y > 0 && y < H + FONT_SIZE) {
-          // Leading character — bright
           ctx.shadowColor = '#00ff41';
           ctx.shadowBlur  = 10;
           ctx.fillStyle   = '#e0ffe0';
-          ctx.fillText(
-            CHARS[Math.floor(Math.random() * CHARS.length)],
-            i * FONT_SIZE,
-            y,
-          );
+          ctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * FONT_SIZE, y);
 
-          // One step behind — solid green
           ctx.shadowBlur = 4;
           ctx.fillStyle  = '#00ff41';
-          ctx.fillText(
-            CHARS[Math.floor(Math.random() * CHARS.length)],
-            i * FONT_SIZE,
-            y - FONT_SIZE,
-          );
+          ctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * FONT_SIZE, y - FONT_SIZE);
 
           ctx.shadowBlur = 0;
         }
 
         drops[i]++;
 
-        // Reset once column has fully exited below the canvas
         if (drops[i] * FONT_SIZE > H + FONT_SIZE * 8 && Math.random() > 0.95) {
           drops[i] = -Math.floor(Math.random() * Math.floor(H / FONT_SIZE));
         }
       }
     }
 
+    // Start the loop once — it runs forever and never gets torn down
     rafRef.current = requestAnimationFrame(draw);
 
     return () => {
       cancelAnimationFrame(rafRef.current);
       window.removeEventListener('resize', resize);
     };
-  }, []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // empty deps — mount once, never remount
+
+  // Toggle active flag when theme changes — no remount needed
+  useEffect(() => {
+    S.current.active = isMatrix;
+
+    if (isMatrix) {
+      // Reset drops for a fresh start each time matrix is activated
+      const { H, cols } = S.current;
+      const maxRows = Math.floor(H / FONT_SIZE);
+      S.current.drops = Array.from({ length: cols }, () =>
+        -Math.floor(Math.random() * maxRows * 2)
+      );
+      frameCount.current = 0;
+    }
+  }, [isMatrix]);
 
   return (
     <canvas
@@ -116,8 +118,9 @@ export default function MatrixRain() {
         width: '100vw',
         height: '100vh',
         zIndex: -10,
-        opacity: 0.6,
+        opacity: isMatrix ? 0.6 : 0,
         pointerEvents: 'none',
+        transition: 'opacity 0.5s ease',
       }}
       aria-hidden="true"
     />

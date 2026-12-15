@@ -3,37 +3,13 @@ import { createContext, useContext, useState, useEffect, useCallback } from 'rea
 /* eslint-disable react-refresh/only-export-components */
 
 // ── Theme definitions ─────────────────────────────────────────────────────────
+// swatch: the two accent colors shown as a mini gradient dot in the picker
 export const THEMES = [
-  {
-    id: 'cyber',
-    label: 'Cyber Dark',
-    icon: '🌌',
-    description: 'Deep space neon',
-  },
-  {
-    id: 'neon',
-    label: 'Neon Mode',
-    icon: '⚡',
-    description: 'High-voltage glow',
-  },
-  {
-    id: 'daylight',
-    label: 'Daylight',
-    icon: '☀️',
-    description: 'Clean & bright',
-  },
-  {
-    id: 'matrix',
-    label: 'Matrix',
-    icon: '🟩',
-    description: 'Green pill vibes',
-  },
-  {
-    id: 'sunset',
-    label: 'Sunset',
-    icon: '🌅',
-    description: 'Warm amber dusk',
-  },
+  { id: 'cyber',    label: 'Cyber Dark', swatch: ['#00f5ff', '#bf00ff'] },
+  { id: 'neon',     label: 'Neon',       swatch: ['#00f0ff', '#ff00d4'] },
+  { id: 'daylight', label: 'Daylight',   swatch: ['#0891b2', '#9333ea'] },
+  { id: 'matrix',   label: 'Matrix',     swatch: ['#00ff41', '#00d492'] },
+  { id: 'sunset',   label: 'Sunset',     swatch: ['#ff8c42', '#ff2d78'] },
 ];
 
 const THEME_BG_HEX = {
